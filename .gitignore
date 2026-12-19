@@ -1,0 +1,10 @@
+target/
+*.class
+*.log
+.idea/
+*.iml
+.env
+*.env
+application-local.yml
+.DS_Store
+Thumbs.db
