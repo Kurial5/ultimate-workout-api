@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:8080
+
+### 1. Returns the list of exercises (GET -> 200 OK)
+GET {{baseUrl}}/api/exercises
+
+### 2. Returns a filtered list using a parameter (GET -> 200 OK)
+GET {{baseUrl}}/api/exercises?muscleGroup=chest
+
+### 3. Create a new workout session (POST -> 201 Created)
+POST {{baseUrl}}/api/sessions
+Content-Type: application/json
+
+{
+  "title": "Chest Day",
+  "date": "2026-12-25",
+  "notes": "Hit a new pr on bench press"
+}
+
+### 4. Fetch a specific session using a path variable (GET -> 200 OK)
+GET {{baseUrl}}/api/sessions/{sessionId}
+
+### 5. Log a new set inside a session (POST -> 201 Created)
+POST {{baseUrl}}/api/sessions/{sessionId}/sets
+Content-Type: application/json
+
+{
+  "exerciseName": "Chest press",
+  "setNumber": 1,
+  "Reps": 8,
+  "weight": 220
+}
+
+### 6. Update an existing set (PATCH -> 200 OK)
+PATCH {{baseUrl}}/api/sessions/{sessionId}/sets/{setId}
+Content-Type: application/json
+
+{
+  "weight": 240
+}
+
+### 7. Remove a set (DELETE -> 204 No Content)
+DELETE {{baseUrl}}/api/sessions/{sessionId}/sets/{setId}
