@@ -11,32 +11,32 @@ POST {{baseUrl}}/api/sessions
 Content-Type: application/json
 
 {
-  "title": "Chest Day",
-  "date": "2026-12-25",
+  "performedOn": "2026-12-25",
   "notes": "Hit a new pr on bench press"
 }
 
 ### 4. Fetch a specific session using a path variable (GET -> 200 OK)
-GET {{baseUrl}}/api/sessions/{sessionId}
+GET {{baseUrl}}/api/sessions/{{sessionId}}
 
 ### 5. Log a new set inside a session (POST -> 201 Created)
-POST {{baseUrl}}/api/sessions/{sessionId}/sets
+POST {{baseUrl}}/api/sessions/{{sessionId}}/sets
 Content-Type: application/json
 
 {
   "exerciseName": "Chest press",
   "setNumber": 1,
-  "Reps": 8,
-  "weight": 220
+  "reps": 8,
+  "weightLbs": 220,
+  "rpe": 8.5
 }
 
 ### 6. Update an existing set (PATCH -> 200 OK)
-PATCH {{baseUrl}}/api/sessions/{sessionId}/sets/{setId}
+PATCH {{baseUrl}}/api/sessions/{{sessionId}}/sets/{{setId}}
 Content-Type: application/json
 
 {
-  "weight": 240
+  "weightLbs": 240
 }
 
 ### 7. Remove a set (DELETE -> 204 No Content)
-DELETE {{baseUrl}}/api/sessions/{sessionId}/sets/{setId}
+DELETE {{baseUrl}}/api/sessions/{{sessionId}}/sets/{{setId}}
